@@ -1,0 +1,45 @@
+/* Subtle blue→violet gradient background and corner glows */
+.bg-soft-gradient {
+  background: linear-gradient(135deg, #f0f9ff, #eef2ff, #e0e7ff);
+}
+
+/* Corner radial glows (very light) */
+.hero-corner-glows {
+  position: relative;
+  isolation: isolate;
+}
+.hero-corner-glows::before,
+.hero-corner-glows::after {
+  content: "";
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.35;
+  z-index: -1;
+  pointer-events: none;
+}
+.hero-corner-glows::before {
+  top: -180px;
+  left: -180px;
+  background: radial-gradient(closest-side, rgba(99,102,241,0.35), rgba(99,102,241,0)); /* indigo */
+}
+.hero-corner-glows::after {
+  bottom: -200px;
+  right: -200px;
+  background: radial-gradient(closest-side, rgba(59,130,246,0.28), rgba(59,130,246,0)); /* blue */
+}
+
+/* Glass card helper */
+.glass-card {
+  background: rgba(255, 255, 255, 0.60);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(226, 232, 240, 0.6);
+}
+
+.dark .glass-card {
+  background: rgba(2, 6, 23, 0.5);
+  border-color: rgba(30, 41, 59, 0.6);
+}

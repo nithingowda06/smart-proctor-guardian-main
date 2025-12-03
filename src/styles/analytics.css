@@ -1,0 +1,49 @@
+/* Neon-like monitoring theme for Analytics page */
+
+.neon-section {
+  border: 1px solid hsl(217 33% 17% / 1);
+  border-radius: 0.75rem;
+  background: linear-gradient(180deg, hsl(222 47% 11% / 0.7), hsl(222 47% 7% / 0.7));
+}
+
+.neon-panel {
+  position: relative;
+  border: 1px solid hsl(217 33% 17% / 1);
+  background: hsl(222 47% 7% / 0.85);
+  color: hsl(210 40% 96%);
+}
+
+/* Subtle diagonal hatch like Neon */
+.neon-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255,255,255,0.04) 0px,
+    rgba(255,255,255,0.04) 2px,
+    transparent 2px,
+    transparent 8px
+  );
+  border-radius: inherit;
+}
+
+.neon-title {
+  color: hsl(210 40% 96%);
+}
+
+.neon-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: hsl(215 20% 65%);
+}
+
+.neon-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  display: inline-block;
+}

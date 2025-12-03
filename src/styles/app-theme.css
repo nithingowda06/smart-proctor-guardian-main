@@ -1,0 +1,83 @@
+/* Aurora background + Calm/Density utilities */
+html, body, #root { height: 100%; }
+
+/* Light aurora */
+body.app-bg {
+  min-height: 100%;
+  background-image:
+    radial-gradient(40% 50% at 10% 0%, #EEF2FF 0%, transparent 60%),
+    radial-gradient(30% 40% at 90% 10%, #E0F2FE 0%, transparent 55%),
+    radial-gradient(25% 35% at 50% 100%, #F8FAFF 0%, transparent 60%);
+  background-attachment: fixed;
+  background-size: cover;
+}
+
+/* Dark aurora */
+.dark body.app-bg,
+body.dark.app-bg {
+  background-image:
+    radial-gradient(800px 400px at 15% 0%, #0A0F1E, transparent 60%),
+    radial-gradient(700px 400px at 90% 10%, #0A0E1A, transparent 60%);
+}
+
+/* Optional subtle noise */
+body.app-bg::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%2399a' fill-opacity='0.04'%3E%3Ccircle cx='32' cy='32' r='1'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 128px 128px;
+  mix-blend-mode: overlay;
+}
+
+/* Calm mode reduces saturation of accents and chrome */
+:root[data-calm="true"] {
+  --calm-sat: 0.75;
+  --calm-opacity: 0.85;
+}
+:root[data-calm="true"] .glass { filter: saturate(var(--calm-sat)); }
+:root[data-calm="true"] .top-accent::before { opacity: var(--calm-opacity); }
+
+/* Density: comfort vs compact */
+:root[data-density="comfort"] {
+  --pad-card: 1.25rem;
+  --pad-section: 1.5rem;
+}
+:root[data-density="compact"] {
+  --pad-card: 0.85rem;
+  --pad-section: 1rem;
+}
+
+/* Utilities to consume density vars (opt-in where needed) */
+.density-card { padding: var(--pad-card); }
+.density-section { padding: var(--pad-section); }
+
+/* Zen Size: globally increase readability when large */
+:root[data-zen-size="large"] {
+  --zen-font-size: 17px;
+  --zen-line-height: 1.65;
+}
+
+body {
+  font-size: var(--zen-font-size, 16px);
+  line-height: var(--zen-line-height, 1.6);
+}
+
+/* Make common controls slightly larger and easier to hit in Zen Size */
+:root[data-zen-size="large"] input,
+:root[data-zen-size="large"] button,
+:root[data-zen-size="large"] select,
+:root[data-zen-size="large"] textarea {
+  font-size: 1rem; /* 16px+ base */
+}
+
+/* Table rows: increase row height slightly for readability */
+:root[data-zen-size="large"] table tr {
+  height: 2.75rem;
+}
+
+/* Cards and sections respect density variables; keep them padded comfortably */
+:root[data-zen-size="large"] .card, :root[data-zen-size="large"] .glass {
+  padding: var(--pad-card);
+}
